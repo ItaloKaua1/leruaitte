@@ -57,6 +57,9 @@ Tudo junto, da raiz: `docker compose up --build`.
   comentário, commit, documentação.
 - Conteúdo **não** é código: `slug` de canal (`ideias-e-projetos`) e nome de comunidade
   seguem em pt-BR.
+- **URL do front é interface, logo pt-BR** (`/entrar`, `/criar-comunidade`) — o
+  componente é que fica em inglês (`SignInPage`). Rota de API continua em inglês.
+  Classe CSS acompanha os tokens, ou seja, pt-BR.
 - A ponte entre os dois é a tabela de vocabulário de `docs/arquitetura/02-dominio.md`,
   e ela é normativa: `Community` é sempre "comunidade", nunca "servidor" ou "espaço".
   Ver [ADR 0007](docs/adr/0007-idioma-do-codigo.md).

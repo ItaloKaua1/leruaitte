@@ -23,10 +23,21 @@ costuma acontecer sem ninguém decidir.
 | --- | --- |
 | Tabela, coluna, model, campo | Texto de interface |
 | Classe, função, variável | Mensagem de erro (`title` do problem+json) |
-| Rota (`/communities/{id}/channels`) | Comentário de código |
-| Nome de evento (`MESSAGE_CREATE`) | Mensagem de commit |
+| Rota de **API** (`/api/v1/communities/{id}/channels`) | **URL do front** (`/entrar`, `/criar-comunidade`) |
+| Nome de evento (`MESSAGE_CREATE`) | Comentário de código, mensagem de commit |
 | Nome de permissão (`SEND_MESSAGES`) | Documentação (esta pasta) |
+| Nome de componente (`SignInPage`) | Classe CSS e token (`.botao`, `--cor-pessego`) |
 | | Conteúdo: `slug` de canal, nome de comunidade |
+
+Duas fronteiras que a primeira versão desta tabela não previa, resolvidas pelo mesmo
+critério — *quem lê isto, uma pessoa ou o compilador?*
+
+- **URL do front é interface.** Aparece na barra de endereços, é lida em voz alta e
+  compartilhada por link. Fica em pt-BR, e por isso `SignInPage` (código) responde em
+  `/entrar` (interface). Rota de API é contrato entre máquinas e segue em inglês.
+- **CSS é pt-BR**, em contradição aparente com a regra. Não é exceção: o `CLAUDE.md` já
+  estabelece os tokens em português (`var(--cor-pessego)`), e o design system é a
+  linguagem do produto, não do framework. Classe nova acompanha os tokens.
 
 A ponte entre os dois vive na tabela de vocabulário de
 [02 — Domínio](../arquitetura/02-dominio.md), e é normativa: `Community` é sempre

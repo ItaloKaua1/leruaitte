@@ -107,3 +107,71 @@
 .presenca--disponivel {
   background: var(--cor-presenca);
 }
+
+/* Link com aparência de botão: navegação é link, não botão — o <a> precisa
+   centralizar como o <button> centraliza sozinho. */
+a.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.pagina {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-4);
+  padding: var(--esp-8) var(--esp-6);
+  text-align: center;
+}
+
+.pagina .marca {
+  margin-bottom: var(--esp-4);
+}
+
+.marca--link {
+  text-decoration: none;
+  color: inherit;
+  border-radius: var(--raio-controle);
+}
+
+.aviso {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  max-width: 44ch;
+  margin-top: var(--esp-2);
+  padding: var(--esp-3) var(--esp-4);
+  border: 1px solid color-mix(in srgb, var(--cor-pessego) 32%, transparent);
+  border-radius: var(--raio-painel);
+  background: var(--cor-superficie);
+  font: var(--texto-rotulo);
+  color: var(--cor-secundario);
+  text-align: left;
+}
+
+/* Marca de aviso por forma, não só por cor. */
+.aviso::before {
+  content: '◐';
+  color: var(--cor-pessego);
+  flex-shrink: 0;
+}
+
+.link {
+  min-height: var(--alvo-min);
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--esp-2);
+  border-radius: var(--raio-controle);
+  font: var(--texto-rotulo);
+  color: var(--cor-secundario);
+  text-decoration-color: color-mix(in srgb, var(--cor-secundario) 40%, transparent);
+  transition: color 160ms ease;
+}
+
+.link:hover {
+  color: var(--cor-texto);
+}

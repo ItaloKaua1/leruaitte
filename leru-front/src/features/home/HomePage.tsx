@@ -1,6 +1,6 @@
-import './App.css'
+import { Link } from 'react-router'
 
-function App() {
+export default function HomePage() {
   return (
     <main className="boas-vindas">
       <div className="marca">
@@ -18,12 +18,12 @@ function App() {
       </p>
 
       <div className="acoes">
-        <button type="button" className="botao botao--primario">
+        <Link to="/entrar" className="botao botao--primario">
           Chega junto
-        </button>
-        <button type="button" className="botao botao--secundario">
+        </Link>
+        <Link to="/criar-comunidade" className="botao botao--secundario">
           Criar comunidade
-        </button>
+        </Link>
       </div>
 
       <p className="rodape">
@@ -33,5 +33,3 @@ function App() {
     </main>
   )
 }
-
-export default App

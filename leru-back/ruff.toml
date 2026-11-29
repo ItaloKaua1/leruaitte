@@ -1,0 +1,22 @@
+line-length = 100
+target-version = "py312"
+
+[lint]
+select = [
+    "E",   # pycodestyle
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # ordem dos imports (isort)
+    "UP",  # sintaxe moderna (pyupgrade)
+    "B",   # bugbear
+    "C4",  # comprehensions
+    "SIM", # simplificacoes
+    "ANN", # type hints obrigatorios
+]
+
+[lint.per-file-ignores]
+# Testes e scripts do Alembic nao precisam de anotacao completa.
+"tests/**" = ["ANN"]
+"alembic/**" = ["ANN"]
+# Migracoes sao geradas pelo autogenerate.
+"alembic/versions/**" = ["E501", "F401"]

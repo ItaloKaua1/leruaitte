@@ -1,0 +1,39 @@
+/* Tokens do design system do Leruaitte. Ver "Design System & UI Rules" no CLAUDE.md.
+   Nenhum valor visual pode existir fora daqui. */
+
+:root {
+  /* 01 — Cores semânticas */
+  --cor-fundo: #15171c;
+  --cor-superficie: #1e2128;
+  --cor-elevada: #292d36;
+  --cor-pessego: #ffad73;
+  --cor-presenca: #79d6af;
+  --cor-texto: #f5f2ec;
+  --cor-secundario: #adb3c0;
+  --cor-erro: #ff939c;
+
+  /* 02 — Tipografia */
+  --fonte-titulo: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+  --fonte-corpo: 'Inter', system-ui, sans-serif;
+
+  --texto-corpo: 1rem / 1.5 var(--fonte-corpo);
+  --texto-rotulo: 0.875rem / 1.4286 var(--fonte-corpo);
+  --texto-apoio: 0.75rem / 1.5 var(--fonte-corpo);
+
+  /* 03 — Espaçamento */
+  --esp-1: 4px;
+  --esp-2: 8px;
+  --esp-3: 12px;
+  --esp-4: 16px;
+  --esp-6: 24px;
+  --esp-8: 32px;
+
+  --alvo-min: 44px;
+  --raio-controle: var(--esp-2);
+  --raio-painel: var(--esp-3);
+
+  /* 04 — Logo */
+  --logo-p: 24px;
+  --logo-m: 40px;
+  --logo-g: 64px;
+}

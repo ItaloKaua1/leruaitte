@@ -66,6 +66,123 @@ Tudo junto, da raiz: `docker compose up --build`.
 - Antes de considerar uma tarefa pronta, rode `ruff check . && ruff format --check . && pytest` no back
   e `npm run lint && npm run build` no front — é exatamente o que a CI roda.
 
+## Design System & UI Rules
+
+Fonte única de verdade visual do Leruaitte (direção inicial, v0.1).
+
+> **Nunca invente cor, fonte, tamanho, espaçamento, raio ou estilo fora do que está nesta
+> seção — em nenhuma tela, nem agora nem no futuro.** Se uma tela precisar de algo que não
+> existe aqui, pare e pergunte antes de implementar. Não improvise um valor novo, não puxe
+> paleta de biblioteca de componentes, não use hex literal dentro de componente.
+
+Os tokens vivem em `leru-front/src/styles/tokens.css`. No código, **sempre** a variável CSS
+(`var(--cor-pessego)`), nunca o hex.
+
+**Conceito:** comunidade, conversa e voz, com jeito próprio de acolher. Base escura, ações
+quentes, espaço para cada conversa. Carvão + pêssego, letras expressivas, linguagem acolhedora.
+
+### 01 — Cores semânticas
+
+| Token | Hex | Uso |
+| --- | --- | --- |
+| `--cor-fundo` | `#15171C` | Fundo da aplicação |
+| `--cor-superficie` | `#1E2128` | Painéis, barras laterais, cartões |
+| `--cor-elevada` | `#292D36` | Camada acima da superfície: campos, hover, menus |
+| `--cor-pessego` | `#FFAD73` | Ação primária, destaque, marca |
+| `--cor-presenca` | `#79D6AF` | Presença "disponível", estado positivo |
+| `--cor-texto` | `#F5F2EC` | Texto principal |
+| `--cor-secundario` | `#ADB3C0` | Texto de apoio, rótulos, ícones inativos |
+| `--cor-erro` | `#FF939C` | Erro, destrutivo, alerta |
+
+Regras:
+- São essas oito. Não existe nona cor. Variação só por `color-mix()` dos tokens acima.
+- **Texto sobre pêssego é escuro** (`--cor-fundo`), nunca claro. Contraste 9.80:1.
+- Todos os pares da paleta passam WCAG AA; a maioria passa AAA. Qualquer combinação nova
+  precisa ser medida antes de entrar.
+- **Nenhum estado depende só de cor.** Presença, erro e seleção carregam também forma,
+  ícone ou texto.
+- Hierarquia de profundidade é `fundo` → `superfície` → `elevada`. Não use sombra para criar
+  elevação; use a cor da camada.
+
+### 02 — Tipografia
+
+| Token | Família | Uso |
+| --- | --- | --- |
+| `--fonte-titulo` | Bricolage Grotesque | Títulos, números grandes, marca |
+| `--fonte-corpo` | Inter | Corpo, rótulos, interface |
+
+- Título: **Bold**. Só Bricolage Grotesque, só em título.
+- Escala, em `px/px`:
+
+| Papel | Tamanho / linha | Token |
+| --- | --- | --- |
+| Corpo | 16 / 24 | `--texto-corpo` |
+| Rótulo | 14 / 20 | `--texto-rotulo` |
+| Apoio | 12 / 18 | `--texto-apoio` |
+
+- Nada de corpo abaixo de 12px. Não crie tamanho intermediário fora dessa escala.
+
+### 03 — Espaçamento e alvos
+
+- Escala única: **4, 8, 12, 16, 24, 32** (`--esp-1` … `--esp-8`). Nenhum valor fora dela.
+- **8px em controles**, **12px em painéis** — vale para padding interno, gap e raio
+  (`--raio-controle`, `--raio-painel`).
+- **Alvo de interação mínimo: 44×44px** (`--alvo-min`), com pelo menos 8px entre alvos.
+
+### 04 — Logo
+
+- Arquivo: `leru-front/public/Icon-lero.svg`. Dois balões formando um "L".
+- Tamanhos: **24px, 40px, 64px** (`--logo-p`, `--logo-m`, `--logo-g`). Só esses três.
+- Assinatura monocromática. **Sem distorcer o símbolo, sem efeito, sem sombra, sem gradiente.**
+  Sempre com espaço livre ao redor para respirar.
+- Wordmark `Leruaitte` sempre com L maiúsculo e o resto em caixa baixa.
+
+### 05 — Componentes
+
+**Botões** — estados obrigatórios: padrão, hover, foco, desabilitado.
+- Primário: fundo pêssego, texto escuro. **Uma ação primária por contexto.**
+- Secundário: para ações de apoio, usando `--cor-secundario`.
+- **Foco sempre visível**: anel de 2px com offset de 2px, contraste mínimo 3:1.
+  Nunca remova o outline sem substituir.
+
+**Campos**
+- Fundo `--cor-elevada`, rótulo visível (nunca só placeholder), erro junto do campo.
+- Dica de teclado quando houver: `Enter envia · Shift + Enter quebra a linha`.
+
+**Canais**
+- Sempre prefixados por `#` e em caixa baixa: `#papo-geral`, `#boas-vindas`,
+  `#ideias-e-projetos`, `#compartilha-aí`.
+- Agrupados por `CONVERSAS` e `SALAS DE VOZ` (rótulos em caixa alta, `--texto-apoio`).
+
+**Presença** — cor **mais** forma, nunca cor sozinha:
+
+| Estado | Marca | Cor |
+| --- | --- | --- |
+| Disponível | `●` cheio | `--cor-presenca` |
+| Ausente | `◐` meio | `--cor-pessego` |
+| Não perturbe | `⊖` barrado | `--cor-erro` |
+| Offline | `○` vazado | `--cor-secundario` |
+
+**Movimento**
+- Discreto, a serviço do significado. Respeite `prefers-reduced-motion`.
+- Nada de uma duração única para tudo; nada de animar `width`/`height`.
+
+### 06 — Voz e linguagem
+
+Tudo em pt-BR. Acolhedor, com personalidade, **sem gíria forçada**.
+
+- Convite: "Chega junto." · "Tem lugar pra mais um." · "A conversa começa aqui."
+- Ações nomeadas pelo que fazem: "Criar comunidade", "Entrar na chamada", "Silenciar",
+  "Convidar gente".
+- Sala de voz é **Varanda**.
+- Respeite o tempo e o jeito de cada pessoa — sem urgência artificial, sem contagem regressiva.
+
+### A confirmar
+
+Derivado por falta de especificação — revisar antes de virar regra:
+- Raio de borda reaproveita o 8/12 de controles/painéis.
+- Hover e desabilitado do botão primário saem de `color-mix()` sobre o pêssego.
+
 ## Cuidados
 
 - Nunca commitar `leru-back/.env`. A chave real do JWT vai por variável de ambiente;

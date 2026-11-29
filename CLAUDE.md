@@ -8,9 +8,18 @@ Responda e escreva comentários/commits em português (pt-BR).
 ```
 leru-back/    API FastAPI (Python 3.12), SQLAlchemy 2.0, Alembic, JWT
 leru-front/   SPA React 19 + TypeScript + Vite
+docs/         Arquitetura e registro de decisões (ADR)
 docker-compose.yml   Postgres + backend + frontend
 .github/workflows/ci.yml   CI: pytest (back) + lint/build (front)
 ```
+
+`docs/` é a fonte de verdade sobre **como o sistema é construído e por quê**; este
+arquivo é a fonte de verdade sobre **convenções de código e design system**. Antes de
+mudar a forma do sistema, leia [`docs/README.md`](docs/README.md) — e, se a mudança
+contrariar um ADR, abra um ADR novo em vez de reescrever o antigo.
+
+O banco de desenvolvimento é o do `docker-compose.yml`, não um PostgreSQL instalado na
+máquina — os dois competem pela porta 5432.
 
 ## Comandos
 
@@ -40,10 +49,40 @@ Tudo junto, da raiz: `docker compose up --build`.
 
 ## Convenções
 
+**Idioma do código**
+- **Identificador de código e rota de API em inglês; tudo que uma pessoa lê, em pt-BR.**
+  Inglês: tabela, coluna, model, campo, classe, função, variável, rota
+  (`/communities/{id}/channels`), nome de evento (`MESSAGE_CREATE`) e de permissão
+  (`SEND_MESSAGES`). Português: texto de interface, mensagem de erro exibida,
+  comentário, commit, documentação.
+- Conteúdo **não** é código: `slug` de canal (`ideias-e-projetos`) e nome de comunidade
+  seguem em pt-BR.
+- A ponte entre os dois é a tabela de vocabulário de `docs/arquitetura/02-dominio.md`,
+  e ela é normativa: `Community` é sempre "comunidade", nunca "servidor" ou "espaço".
+  Ver [ADR 0007](docs/adr/0007-idioma-do-codigo.md).
+
 **Back-end**
 - Config vem sempre de `app/core/config.py` (`settings`), nunca de `os.environ` direto.
   Variáveis novas entram como campo em `Settings` **e** em `leru-back/.env.example`.
-- Rotas ficam em `app/api/<recurso>.py` como `APIRouter`, registradas em `app/main.py`.
+- O código de domínio é organizado em **módulos**, não em camadas globais
+  ([ADR 0001](docs/adr/0001-monolito-modular.md)):
+
+  ```
+  app/modules/<domínio>/     identity, communities, channels, messages, realtime
+    models.py    tabelas SQLAlchemy        — não conhece HTTP
+    schemas.py   Pydantic de entrada/saída — nunca é o mesmo objeto do model
+    service.py   regra de negócio          — não levanta HTTPException
+    router.py    APIRouter                 — não contém regra de negócio
+  ```
+
+  `app/api/v1.py` agrega os routers dos módulos e é registrado em `app/main.py`.
+  `app/core/` e `app/db/` seguem como estão.
+- **Um módulo importa outro pelo `service`, nunca pelo `models`.** `messages` chama
+  `channels.service.get_channel_for_write(...)`; não faz `JOIN` em `channels` direto.
+  É a fronteira que mantém os módulos separáveis — e a primeira a ser violada com pressa.
+- `service` levanta exceção de domínio (`PermissionDenied`, `ChannelNotFound`);
+  `app/core/errors.py` traduz para `problem+json`. É o que permite o gateway WebSocket,
+  que não tem requisição HTTP, chamar o mesmo serviço.
 - Acesso ao banco via dependência `get_db` de `app/db/session.py`.
 - Todo model novo precisa ser importado em `app/db/base.py`, senão o `alembic --autogenerate`
   não enxerga a tabela.

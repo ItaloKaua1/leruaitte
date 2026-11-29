@@ -1,0 +1,35 @@
+# Transversal ao monorepo. Cada subprojeto tem o seu para o que é específico:
+# leru-back/.gitignore (Python), leru-front/.gitignore (Node).
+
+# Segredos. Só o .env.example é versionado — reforço da regra do CLAUDE.md,
+# aqui sem barra para valer em qualquer nível do repo.
+.env
+.env.local
+!.env.example
+
+# Ajuste local do compose: porta, volume, variável. O Docker Compose carrega
+# este arquivo automaticamente, então cada um muda o seu sem tocar no versionado.
+docker-compose.override.yml
+
+# Claude Code: config local da máquina.
+# .claude/settings.json (compartilhado) pode e deve ser versionado.
+.claude/settings.local.json
+
+# Despejos de banco
+*.dump
+*.sql.gz
+
+# Saída bruta dos exercícios de carga (docs/arquitetura/07-escala-e-evolucao.md).
+# As anotações de previsão e medida são versionadas; os dados brutos, não.
+bench/raw/
+
+# Windows e OneDrive
+desktop.ini
+Thumbs.db
+$RECYCLE.BIN/
+
+# Editor
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
